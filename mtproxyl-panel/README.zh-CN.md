@@ -113,3 +113,17 @@ cd frontend && npx tsc --noEmit && npm run build
 ```
 
 原始俄文说明见 [README.md](README.md)。
+
+## 原作者与致谢
+
+MTProxyL 及 MTProxyL-Panel 由 **LiafanX** 创建和维护，项目地址：[github.com/Liafanx/MTProxyL](https://github.com/Liafanx/MTProxyL)。
+
+面板基于 [amirotin/telemt_panel](https://github.com/amirotin/telemt_panel)，沿用了认证、二进制更新、WebSocket 日志、GeoIP 查询和 TOML 编辑器，并在其上增加 MTProxyL 的模式、Selfmask、WEB、限流、路由、备份和机器人集成。
+
+特别感谢：
+
+- [telemt/telemt](https://github.com/telemt/telemt)：Rust Telemt 引擎和 API。
+- [Mekotofeuka/MTPR-FIX-By-MEKO](https://github.com/Mekotofeuka/MTPR-FIX-By-MEKO)：Smart NFT 限流与系统优化思路。
+- 所有提交问题、修复、测试和部署反馈的社区贡献者。
+
+版权归属、许可证和上游项目许可证保持不变；中文化不会替代或删除原作者及上游项目的署名。

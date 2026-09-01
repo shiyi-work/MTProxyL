@@ -179,3 +179,16 @@ mtproxyl panel purge
 卸载、恢复、切换引擎、重启和删除用户都会改变服务或数据，请先确认目标和备份。生产环境应使用 HTTPS、强密码，并将 API/指标限制在可信网络；不要公开 token、私钥、session、完整代理链接或加密备份口令。
 
 完整俄文历史说明见 [README.md](README.md) 与 [CHANGELOG.md](CHANGELOG.md)。
+
+## 原作者与项目维护
+
+MTProxyL 由 **LiafanX** 创建并维护，项目主页为 [github.com/Liafanx/MTProxyL](https://github.com/Liafanx/MTProxyL)。本中文分支只补充界面和文档，不改变原项目的版权归属、MIT 许可证或上游组件许可证。
+
+问题反馈、功能建议和代码贡献请提交到 GitHub 仓库的 Issues 或 Pull Requests。提交问题时请隐藏服务器地址、管理员凭据、Telegram token、私钥、完整代理链接和备份口令。
+
+## 致谢
+
+- [telemt/telemt](https://github.com/telemt/telemt)：提供 Rust Telemt 代理引擎和配置/API 基础。
+- [Mekotofeuka/MTPR-FIX-By-MEKO](https://github.com/Mekotofeuka/MTPR-FIX-By-MEKO)：提供 Smart NFT 模式、TCP fingerprint 检测和系统优化思路。
+- [amirotin/telemt_panel](https://github.com/amirotin/telemt_panel)：MTProxyL-Panel 的基础项目；面板的认证、二进制更新、WebSocket 日志、GeoIP 查询和 TOML 编辑器源自该项目，MTProxyL 专属功能在其上扩展。
+- 感谢所有提交 Issue、Pull Request、测试反馈和部署经验的社区成员；具体贡献会在对应的提交记录和变更日志中注明。
