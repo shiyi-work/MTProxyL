@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button, type ButtonProps } from '@/components/ui/button';
+import { translate as t } from '@/lib/i18n';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -28,15 +29,15 @@ export function ConfirmDialog({
     <Dialog open={open} onClose={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
+          <DialogTitle>{t(title)}</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-text-secondary py-4">{message}</p>
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={loading}>
-            Отмена
+            {t('Отмена')}
           </Button>
           <Button variant={confirmVariant} onClick={onConfirm} disabled={loading}>
-            {loading ? loadingLabel : confirmLabel}
+            {loading ? t(loadingLabel) : t(confirmLabel)}
           </Button>
         </DialogFooter>
       </DialogContent>

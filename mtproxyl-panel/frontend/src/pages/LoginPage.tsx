@@ -4,6 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { translate as t } from '@/lib/i18n';
 
 export function LoginPage() {
   const { username, login } = useAuth();
@@ -34,7 +35,7 @@ export function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <h1 className="text-2xl font-bold text-text-primary">MTProxyL-Panel</h1>
-          <p className="text-sm text-text-secondary mt-1">Управление MTProxy</p>
+          <p className="text-sm text-text-secondary mt-1">{t('Управление MTProxy')}</p>
         </div>
 
         <form
@@ -42,7 +43,7 @@ export function LoginPage() {
           className="bg-surface border border-border rounded-lg p-6 space-y-4"
         >
           <div className="space-y-2">
-            <Label htmlFor="username">Имя пользователя</Label>
+            <Label htmlFor="username">{t('Имя пользователя')}</Label>
             <Input
               id="username"
               value={user}
@@ -54,7 +55,7 @@ export function LoginPage() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Пароль</Label>
+            <Label htmlFor="password">{t('Пароль')}</Label>
             <Input
               id="password"
               type="password"
@@ -70,7 +71,7 @@ export function LoginPage() {
           )}
 
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? 'Вход…' : 'Войти'}
+            {loading ? t('Вход…') : t('Войти')}
           </Button>
         </form>
       </div>

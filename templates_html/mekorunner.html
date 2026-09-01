@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -30,8 +30,8 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
 <body>
 <div class="ui">
   <h1>⭐ MEKO RUNNER ⭐</h1>
-  <div class="score">Счёт: <span id="sc">0</span> &nbsp; Рекорд: <span id="hi">0</span></div>
-  <div class="hint">Пробел / тап — прыжок (×2 в воздухе). Убегай от РКН!</div>
+  <div class="score">得分：<span id="sc">0</span> &nbsp; 最高分：<span id="hi">0</span></div>
+  <div class="hint">空格键 / 点击跳跃（空中可二段跳）。躲开追兵！</div>
 </div>
 
 <canvas id="c"></canvas>
@@ -111,23 +111,23 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
 
   function spawnFoe() {
     var last = foes.length ? foes[foes.length - 1] : null;
-    // случайный минимальный интервал между сотрудниками
+    // 员工之间的随机最小间隔
     var minGap = 180 + Math.random() * 200; // 180–380 px
     if (last && (W - last.x) < minGap) return;
 
-    // случайный рост и ширина
+    // 随机身高和宽度
     var type = Math.random();
     var h, w;
     if (type < 0.35) {
-      // низкий (сержант)
+      // 矮个子（中士）
       h = 46 + Math.random() * 6;
       w = 26;
     } else if (type < 0.75) {
-      // средний
+      // 中等身高
       h = 58 + Math.random() * 8;
       w = 30;
     } else {
-      // высокий (майор)
+      // 高个子（少校）
       h = 72 + Math.random() * 10;
       w = 32;
     }
@@ -223,7 +223,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.save();
     ctx.translate(px, py);
 
-    // имя MEKO над головой
+    // 头顶显示 MEKO 名称
     ctx.save();
     ctx.font = 'bold 11px system-ui';
     ctx.textAlign = 'center';
@@ -236,7 +236,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.fillText('MEKO', w/2, -7);
     ctx.restore();
 
-    // хвост
+    // 尾巴
     ctx.strokeStyle = '#0a0a0a';
     ctx.lineWidth = 5;
     ctx.lineCap = 'round';
@@ -248,14 +248,14 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     );
     ctx.stroke();
 
-    // ноги
+    // 腿
     ctx.fillStyle = '#1a1a1a';
     ctx.fillRect(w * 0.32, h * 0.78, 7, 14 + legOff1);
     ctx.fillRect(w * 0.30, h * 0.78 + 14 + legOff1, 11, 4);
     ctx.fillRect(w * 0.52, h * 0.78, 7, 14 + legOff2);
     ctx.fillRect(w * 0.50, h * 0.78 + 14 + legOff2, 11, 4);
 
-    // китель
+    // 制服
     var coatX = w * 0.18, coatY = h * 0.38, coatW = w * 0.64, coatH = h * 0.42;
     ctx.fillStyle = '#d4a017';
     ctx.fillRect(coatX - 1, coatY - 1, coatW + 2, coatH + 2);
@@ -266,7 +266,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.fillStyle = coatGrd;
     ctx.fillRect(coatX, coatY, coatW, coatH);
 
-    // звёзды на кителе
+    // 制服上的星徽
     ctx.fillStyle = '#f6d55c';
     var starPositions = [
       [0.28,0.44],[0.42,0.42],[0.58,0.44],[0.72,0.42],
@@ -278,7 +278,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       drawStar(w * starPositions[s][0], h * starPositions[s][1], 1.8);
     }
 
-    // пуговицы
+    // 纽扣
     ctx.fillStyle = '#f6d55c';
     for (var b = 0; b < 4; b++) {
       ctx.beginPath();
@@ -293,7 +293,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       ctx.stroke();
     }
 
-    // погоны
+    // 肩章
     ctx.fillStyle = '#f6d55c';
     ctx.fillRect(coatX - 2, coatY, 10, 5);
     ctx.fillRect(coatX + coatW - 8, coatY, 10, 5);
@@ -301,7 +301,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     drawStar(coatX + 3, coatY + 2.5, 1);
     drawStar(coatX + coatW - 3, coatY + 2.5, 1);
 
-    // руки
+    // 手臂
     ctx.fillStyle = coatGrd;
     ctx.save();
     ctx.translate(coatX + 3, coatY + 8);
@@ -324,16 +324,16 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.fill();
     ctx.restore();
 
-    // воротник
+    // 衣领
     ctx.fillStyle = '#d4a017';
     ctx.fillRect(coatX + 6, coatY - 4, coatW - 12, 5);
     ctx.fillStyle = '#2c3e70';
     ctx.fillRect(coatX + 8, coatY - 3, coatW - 16, 3);
 
-    // голова
+    // 头部
     var headX = w * 0.5, headY = h * 0.22, headR = 14;
 
-    // уши
+    // 耳朵
     ctx.fillStyle = '#0a0a0a';
     ctx.beginPath();
     ctx.moveTo(headX - 12, headY - 4);
@@ -355,13 +355,13 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.closePath();
     ctx.fill();
 
-    // морда
+    // 脸部
     ctx.fillStyle = '#0a0a0a';
     ctx.beginPath();
     ctx.arc(headX, headY, headR, 0, Math.PI * 2);
     ctx.fill();
 
-    // глаза
+    // 眼睛
     if (meko.eyeBlink) {
       ctx.fillStyle = '#0a0a0a';
       ctx.fillRect(headX - 8, headY - 1, 5, 1.5);
@@ -383,7 +383,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       ctx.fill();
     }
 
-    // нос
+    // 鼻子
     ctx.fillStyle = '#1a1a1a';
     ctx.beginPath();
     ctx.moveTo(headX - 2, headY + 4);
@@ -392,7 +392,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.closePath();
     ctx.fill();
 
-    // усы белые
+    // 白色胡须
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1.2;
     ctx.lineCap = 'round';
@@ -421,7 +421,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.fill();
   }
 
-  /* ── СОТРУДНИК ── */
+  /* ── 员工 ── */
   function drawFoe(f) {
     var fx = f.x, fh = f.h, fw = f.w;
     var topY = ground - fh;
@@ -429,33 +429,33 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.save();
     ctx.translate(fx, topY);
 
-    // ноги
+    // 腿
     ctx.fillStyle = '#1a2540';
     ctx.fillRect(fw * 0.2, fh * 0.75, fw * 0.27, fh * 0.25);
     ctx.fillRect(fw * 0.53, fh * 0.75, fw * 0.27, fh * 0.25);
-    // ботинки
+    // 靴子
     ctx.fillStyle = '#000';
     ctx.fillRect(fw * 0.13, fh - 4, fw * 0.37, 4);
     ctx.fillRect(fw * 0.5, fh - 4, fw * 0.37, 4);
 
-    // китель
+    // 制服
     var uniformGrd = ctx.createLinearGradient(0, fh * 0.35, 0, fh * 0.75);
     uniformGrd.addColorStop(0, f.tint || '#3d4a6b');
     uniformGrd.addColorStop(1, '#2a3550');
     ctx.fillStyle = uniformGrd;
     ctx.fillRect(fw * 0.13, fh * 0.35, fw * 0.74, fh * 0.42);
 
-    // ремень
+    // 腰带
     ctx.fillStyle = '#000';
     ctx.fillRect(fw * 0.13, fh * 0.72, fw * 0.74, 3);
     ctx.fillStyle = '#f6d55c';
     ctx.fillRect(fw * 0.43, fh * 0.72, fw * 0.14, 3);
 
-    // погоны красные
+    // 红色肩章
     ctx.fillStyle = '#c0392b';
     ctx.fillRect(fw * 0.1, fh * 0.36, fw * 0.27, 4);
     ctx.fillRect(fw * 0.63, fh * 0.36, fw * 0.27, 4);
-    // золотые полоски (звание = рост)
+    // 金色条纹（军衔对应身高）
     ctx.fillStyle = '#f6d55c';
     var stripes = fh > 70 ? 3 : (fh > 55 ? 2 : 1);
     for (var st = 0; st < stripes; st++) {
@@ -463,57 +463,57 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       ctx.fillRect(fw * 0.67, fh * 0.365 + st * 1.2, fw * 0.2, 0.8);
     }
 
-    // пуговицы
+    // 纽扣
     ctx.fillStyle = '#f6d55c';
     ctx.beginPath(); ctx.arc(fw * 0.5, fh * 0.45, 1.2, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(fw * 0.5, fh * 0.55, 1.2, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(fw * 0.5, fh * 0.65, 1.2, 0, Math.PI * 2); ctx.fill();
 
-    // руки
+    // 手臂
     ctx.fillStyle = uniformGrd;
     ctx.fillRect(0, fh * 0.38, fw * 0.17, fh * 0.34);
     ctx.fillRect(fw * 0.83, fh * 0.38, fw * 0.17, fh * 0.34);
-    // кисти
+    // 手掌
     ctx.fillStyle = '#f2c290';
     ctx.beginPath(); ctx.arc(fw * 0.08, fh * 0.74, 2.5, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(fw * 0.92, fh * 0.74, 2.5, 0, Math.PI * 2); ctx.fill();
 
-    // шея
+    // 脖子
     ctx.fillStyle = '#f2c290';
     ctx.fillRect(fw * 0.4, fh * 0.3, fw * 0.2, 4);
 
-    // голова
+    // 头部
     ctx.fillStyle = '#f2c290';
     ctx.beginPath();
     ctx.arc(fw * 0.5, fh * 0.22, 8, 0, Math.PI * 2);
     ctx.fill();
 
-    // фуражка
+    // 制服帽
     ctx.fillStyle = '#1a2540';
     ctx.fillRect(fw * 0.2, fh * 0.14, fw * 0.6, 5);
     ctx.fillRect(fw * 0.27, fh * 0.1, fw * 0.46, 5);
-    // козырёк
+    // 帽檐
     ctx.fillStyle = '#000';
     ctx.fillRect(fw * 0.13, fh * 0.18, fw * 0.74, 2);
-    // кокарда
+    // 帽徽
     ctx.fillStyle = '#c0392b';
     ctx.beginPath(); ctx.arc(fw * 0.5, fh * 0.12, 2, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#f6d55c';
     ctx.beginPath(); ctx.arc(fw * 0.5, fh * 0.12, 1, 0, Math.PI * 2); ctx.fill();
 
-    // глаза
+    // 眼睛
     ctx.fillStyle = '#000';
     ctx.fillRect(fw * 0.37, fh * 0.22, 2, 1.5);
     ctx.fillRect(fw * 0.57, fh * 0.22, 2, 1.5);
-    // брови
+    // 眉毛
     ctx.strokeStyle = '#000';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(fw * 0.33, fh * 0.2); ctx.lineTo(fw * 0.47, fh * 0.21); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(fw * 0.53, fh * 0.21); ctx.lineTo(fw * 0.67, fh * 0.2); ctx.stroke();
-    // рот
+    // 嘴巴
     ctx.beginPath(); ctx.moveTo(fw * 0.43, fh * 0.28); ctx.lineTo(fw * 0.57, fh * 0.28); ctx.stroke();
 
-    // табличка РКН
+    // 监管标牌
     ctx.fillStyle = '#fff';
     ctx.fillRect(fw * 0.33, fh * 0.5, fw * 0.34, 4);
     ctx.fillStyle = '#c0392b';
@@ -539,7 +539,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.fillStyle = '#1a1a2e';
     ctx.fillRect(0, 0, W, H);
 
-    // небо
+    // 天空
     var skyTop = lerpColor('#e8b892', '#1a1a3e', nightCycle);
     var skyBot = lerpColor('#f4d4b0', '#2a2a5e', nightCycle);
     var sky = ctx.createLinearGradient(0, 0, 0, ground);
@@ -548,7 +548,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, ground);
 
-    // звёзды
+    // 星星
     if (nightCycle > 0.4) {
       ctx.fillStyle = 'rgba(246,213,92,' + ((nightCycle - 0.4) * 1.2) + ')';
       for (var s = 0; s < 40; s++) {
@@ -560,7 +560,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       }
     }
 
-    // облака
+    // 云朵
     ctx.fillStyle = 'rgba(255,255,255,' + (0.25 + nightCycle * 0.1) + ')';
     for (var k = 0; k < clouds.length; k++) {
       var cl = clouds[k];
@@ -571,20 +571,20 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       ctx.fill();
     }
 
-    // земля
+    // 地面
     var gndGrd = ctx.createLinearGradient(0, ground, 0, roadBottom);
     gndGrd.addColorStop(0, '#6b4423');
     gndGrd.addColorStop(1, '#3d2612');
     ctx.fillStyle = gndGrd;
     ctx.fillRect(0, ground, W, 40);
 
-    // асфальтовая разметка
+    // 沥青路面标线
     ctx.fillStyle = '#f6d55c';
     for (var g = -((frame * spd) % 40); g < W; g += 40) {
       ctx.fillRect(g, ground + 18, 20, 2);
     }
 
-    // линия
+    // 线条
     ctx.strokeStyle = '#2a1810';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -592,7 +592,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     ctx.lineTo(W, ground);
     ctx.stroke();
 
-    // пыль при беге
+    // 奔跑时的尘土
     if (!dead && meko.jumps === 0 && frame % 4 === 0) {
       particles.push({
         x: meko.x + 8,
@@ -605,12 +605,12 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       });
     }
 
-    // сотрудники
+    // 员工
     for (var i = 0; i < foes.length; i++) {
       drawFoe(foes[i]);
     }
 
-    // тень MEKO
+    // MEKO 的影子
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     var shadowScale = 1 - (ground - meko.h - meko.y) / 150;
     if (shadowScale < 0.3) shadowScale = 0.3;
@@ -640,21 +640,21 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       ctx.font = 'bold 20px system-ui';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('⚠ MEKO ПОПАЛСЯ ⚠', W / 2, H / 2 - 30);
+      ctx.fillText('⚠ MEKO 被抓住了 ⚠', W / 2, H / 2 - 30);
       ctx.fillStyle = '#fff';
       ctx.font = 'bold 15px system-ui';
-      ctx.fillText('Его поймали сотрудники РКН!', W / 2, H / 2 - 5);
+      ctx.fillText('追兵已经抓住了它！', W / 2, H / 2 - 5);
       ctx.fillStyle = '#f6d55c';
       ctx.font = '13px system-ui';
-      ctx.fillText('Счёт: ' + score + '  |  Рекорд: ' + best, W / 2, H / 2 + 20);
+      ctx.fillText('得分：' + score + '  |  最高分：' + best, W / 2, H / 2 + 20);
       ctx.fillStyle = '#888';
       ctx.font = '11px system-ui';
-      ctx.fillText('Тап или пробел — сбежать снова', W / 2, H / 2 + 44);
+      ctx.fillText('点击或按空格键再次逃跑', W / 2, H / 2 + 44);
       ctx.textAlign = 'start';
       ctx.textBaseline = 'alphabetic';
     }
 
-    // частицы
+    // 粒子
     for (var p = 0; p < particles.length; p++) {
       var pt = particles[p];
       ctx.globalAlpha = pt.life / pt.maxLife;
@@ -665,7 +665,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
     }
     ctx.globalAlpha = 1;
 
-    // индикатор прыжков
+    // 跳跃指示器
     if (!dead) {
       for (var d = 0; d < meko.maxJumps; d++) {
         ctx.fillStyle = d < (meko.maxJumps - meko.jumps) ? '#f6d55c' : '#555';
@@ -673,7 +673,7 @@ canvas{display:block;flex:0 0 auto;margin:0 auto;cursor:pointer;touch-action:non
       }
     }
 
-    // скорость
+    // 速度
     if (!dead) {
       ctx.fillStyle = 'rgba(255,255,255,0.4)';
       ctx.font = '10px system-ui';

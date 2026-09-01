@@ -1,5 +1,7 @@
 # MTProxyL
 
+> 中文文档：[README.zh-CN.md](README.zh-CN.md)。公开中文分支：`codex/online-zh`。
+
 **MTProxyL** — менеджер Telegram MTProto прокси на базе движка **[telemt](https://github.com/telemt/telemt)** (Rust).
 
 А также реанимация уже существующего прокси.

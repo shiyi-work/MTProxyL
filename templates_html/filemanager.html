@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>File Manager — Вход</title>
+<title>文件管理器 — 登录</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:#1a1a2e;color:#e0e0e0;display:flex;justify-content:center;align-items:center;min-height:100vh}
@@ -25,19 +25,19 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1a1a2e;color:#e0
 <body>
 <div class="login-box">
   <h1>📁 File Manager</h1>
-  <p class="sub">Авторизация для доступа к панели</p>
+  <p class="sub">登录后访问管理面板</p>
   <form id="lf">
     <div class="field">
-      <label>Логин</label>
+      <label>用户名</label>
       <input type="text" id="user" autocomplete="username" required>
     </div>
     <div class="field">
-      <label>Пароль</label>
+      <label>密码</label>
       <input type="password" id="pass" autocomplete="current-password" required>
     </div>
-    <button class="btn" type="submit">Войти</button>
+    <button class="btn" type="submit">登录</button>
   </form>
-  <div class="error" id="err">Неверный логин или пароль</div>
+  <div class="error" id="err">用户名或密码错误</div>
   <div class="footer">FileManager v3.2.1 &copy; 2026</div>
 </div>
 <script>
@@ -47,12 +47,12 @@ function tryLogin(){
   var e=document.getElementById('err');
   e.classList.remove('show');
   var b=document.querySelector('.btn');
-  b.textContent='Проверка...';
+  b.textContent='检查中...';
   b.disabled=true;
   setTimeout(function(){
-    b.textContent='Войти';
+    b.textContent='登录';
     b.disabled=false;
-    e.textContent=a>2?'Аккаунт временно заблокирован':'Неверный логин или пароль';
+    e.textContent=a>2?'账户已暂时锁定':'用户名或密码错误';
     e.classList.add('show');
   },800+Math.random()*700);
   return false;

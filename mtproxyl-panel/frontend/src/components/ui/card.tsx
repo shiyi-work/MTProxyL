@@ -1,5 +1,6 @@
 import React from 'react'
 import { cn } from '@/lib/utils'
+import { translate as t } from '@/lib/i18n'
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
@@ -25,7 +26,9 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTML
       ref={ref}
       className={cn('text-sm font-semibold leading-none tracking-tight text-text-primary', className)}
       {...props}
-    />
+    >
+      {typeof props.children === 'string' ? t(props.children) : props.children}
+    </h3>
   ),
 )
 CardTitle.displayName = 'CardTitle'

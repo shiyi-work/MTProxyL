@@ -8,8 +8,8 @@ import { Menu, AlertTriangle } from 'lucide-react';
 export function AppLayout() {
   const { username, loading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  // Показываем на всех страницах, а не только на дашборде: несоответствие
-  // адреса API одинаково искажает и пользователей, и телеметрию, и статус.
+  // 所有页面都显示该提示，而不是只在仪表盘显示：API 地址不匹配会同时
+  // 影响用户、遥测和服务状态。
   const { apiMismatch } = useMtproxyl();
 
   if (loading) {

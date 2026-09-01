@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { useMtproxyl } from '@/hooks/useMtproxyl';
+import { translate as t } from '@/lib/i18n';
 
 const navItems = [
   { to: '/', icon: LayoutDashboard, label: 'Дашборд' },
@@ -17,8 +18,8 @@ const navItems = [
   { to: '/logs', icon: ScrollText, label: 'Логи' },
 ];
 
-// Показываются только при включённом мосте MTProxyL.
-// managerOnly — разделы, требующие владения конфигом движка.
+// 仅在 MTProxyL 桥接功能启用时显示。
+// managerOnly 表示需要拥有引擎配置的页面。
 const mtproxylNavItems = [
   { to: '/mode', icon: ToggleLeft, label: 'Режим работы', managerOnly: false },
   { to: '/proxy-settings', icon: SlidersHorizontal, label: 'Настройки прокси', managerOnly: true },
@@ -93,7 +94,7 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
               }
             >
               <Icon size={18} />
-              {label}
+              {t(label)}
             </NavLink>
           ))}
 
@@ -119,7 +120,7 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
                   }
                 >
                   <Icon size={18} />
-                  {label}
+                  {t(label)}
                 </NavLink>
               ))}
             </>
@@ -135,7 +136,7 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
             className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-text-secondary hover:text-text-primary hover:bg-surface-hover w-full transition-colors"
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            {theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
+            {t(theme === 'dark' ? 'Светлая тема' : 'Тёмная тема')}
           </button>
           <a
             href="https://github.com/Liafanx/MTProxyL"
@@ -151,7 +152,7 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
             className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-text-secondary hover:text-danger hover:bg-surface-hover w-full transition-colors"
           >
             <LogOut size={18} />
-            Выйти
+            {t('Выйти')}
           </button>
         </div>
       </aside>
@@ -186,7 +187,7 @@ export function BottomNav() {
             }
           >
             <Icon size={20} />
-            <span className="truncate max-w-full">{label}</span>
+            <span className="truncate max-w-full">{t(label)}</span>
           </NavLink>
         ))}
       </div>
