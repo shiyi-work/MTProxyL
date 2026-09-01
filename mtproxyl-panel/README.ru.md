@@ -1,6 +1,6 @@
 # MTProxyL-Panel
 
-> 中文说明：[README.zh-CN.md](README.zh-CN.md)。
+> 中文说明：[README.md](README.md)。
 
 Веб-панель управления прокси на движке **telemt** с поддержкой хостовых
 возможностей **MTProxyL**: переключение режимов, Selfmask, лимитер, Zapret2,
