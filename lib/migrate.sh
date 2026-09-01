@@ -675,7 +675,7 @@ migrate_run() {
     fi
 
     local _branch="${GITHUB_BRANCH:-main}"
-    local _url="https://raw.githubusercontent.com/${GITHUB_REPO:-Liafanx/MTProxyL}/${_branch}/install.sh"
+    local _url="https://raw.githubusercontent.com/${GITHUB_REPO:-shiyi-log/MTProxyL}/${_branch}/install.sh"
     if ! _mig_ssh "curl -fsSL $(_mig_quote "$_url") -o ${MIGRATE_REMOTE_SCRIPT}" </dev/null; then
         log_error "На новом сервере не скачался установщик"
         log_info "Проверьте там интернет и доступность github.com"

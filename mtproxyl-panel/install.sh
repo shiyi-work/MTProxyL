@@ -2,7 +2,7 @@
 set -eu
 
 # ── Constants ────────────────────────────────────────────────────────────────
-REPO="Liafanx/MTProxyL"
+REPO="shiyi-log/MTProxyL"
 # Панель живёт в репозитории MTProxyL, но выпускается отдельно — её релизы
 # помечаются собственным префиксом тега.
 RELEASE_TAG_PREFIX="mtproxyl-panel-v"

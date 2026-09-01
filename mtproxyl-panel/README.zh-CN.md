@@ -42,7 +42,7 @@ mtproxyl panel install
 也可以单独安装：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Liafanx/MTProxyL/main/mtproxyl-panel/install.sh -o install-panel.sh
+curl -fsSL https://raw.githubusercontent.com/shiyi-log/MTProxyL/main/mtproxyl-panel/install.sh -o install-panel.sh
 sudo sh install-panel.sh install
 ```
 
@@ -116,7 +116,7 @@ cd frontend && npx tsc --noEmit && npm run build
 
 ## 原作者与致谢
 
-MTProxyL 及 MTProxyL-Panel 由 **LiafanX** 创建和维护，项目地址：[github.com/Liafanx/MTProxyL](https://github.com/Liafanx/MTProxyL)。
+MTProxyL 及 MTProxyL-Panel 由 **LiafanX** 创建和维护。本中文发行仓库位于 [github.com/shiyi-log/MTProxyL](https://github.com/shiyi-log/MTProxyL)，原项目地址：[github.com/Liafanx/MTProxyL](https://github.com/Liafanx/MTProxyL)。
 
 面板基于 [amirotin/telemt_panel](https://github.com/amirotin/telemt_panel)，沿用了认证、二进制更新、WebSocket 日志、GeoIP 查询和 TOML 编辑器，并在其上增加 MTProxyL 的模式、Selfmask、WEB、限流、路由、备份和机器人集成。
 

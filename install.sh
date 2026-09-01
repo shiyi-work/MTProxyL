@@ -1,14 +1,14 @@
 #!/bin/bash
 # MTProxyL — быстрая установка
 # Использование:
-#   wget -qO /tmp/mtproxyl-install.sh https://raw.githubusercontent.com/Liafanx/MTProxyL/main/install.sh && sudo bash /tmp/mtproxyl-install.sh
+#   wget -qO /tmp/mtproxyl-install.sh https://raw.githubusercontent.com/shiyi-log/MTProxyL/main/install.sh && sudo bash /tmp/mtproxyl-install.sh
 #
 # Или одной строкой:
-#   bash <(curl -fsSL https://raw.githubusercontent.com/Liafanx/MTProxyL/main/install.sh)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/shiyi-log/MTProxyL/main/install.sh)
 
 set -e
 
-REPO="Liafanx/MTProxyL"
+REPO="shiyi-log/MTProxyL"
 INSTALL_DIR="/opt/mtproxyl"
 # Ветка репозитория, из которой скачиваются скрипт и библиотеки
 BRANCH="${MTPROXYL_BRANCH:-main}"

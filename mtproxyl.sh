@@ -1,7 +1,7 @@
 #!/bin/bash
 # ═══════════════════════════════════════════════════════════════
 #  MTProxyL v1.6.8 — Telegram MTProto Proxy Manager
-#  https://github.com/Liafanx/MTProxyL
+#  https://github.com/shiyi-log/MTProxyL
 #  by LiafanX
 # ═══════════════════════════════════════════════════════════════
 
@@ -32,7 +32,7 @@ STATS_DIR="${INSTALL_DIR}/relay_stats"
 CONNECTION_LOG="${INSTALL_DIR}/connection.log"
 CONTAINER_NAME="mtproxyl"
 DOCKER_IMAGE_BASE="mtproxyl-telemt"
-GITHUB_REPO="Liafanx/MTProxyL"
+GITHUB_REPO="shiyi-log/MTProxyL"
 # Ветка, из которой берутся обновления и библиотеки при self-update.
 # Релизная — main; если установка шла из другой ветки, её имя лежит
 # в ${INSTALL_DIR}/.branch и обновления идут оттуда же.

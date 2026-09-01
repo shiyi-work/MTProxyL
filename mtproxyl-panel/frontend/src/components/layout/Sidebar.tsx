@@ -139,7 +139,7 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
             {t(theme === 'dark' ? 'Светлая тема' : 'Тёмная тема')}
           </button>
           <a
-            href="https://github.com/Liafanx/MTProxyL"
+            href="https://github.com/shiyi-log/MTProxyL"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-text-secondary hover:text-text-primary hover:bg-surface-hover w-full transition-colors"

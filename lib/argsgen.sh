@@ -212,7 +212,7 @@ _ag_pad() {
 
 _argsgen_print_command() {
     local _branch="${GITHUB_BRANCH:-main}"
-    local _url="https://raw.githubusercontent.com/${GITHUB_REPO:-Liafanx/MTProxyL}/${_branch}/install.sh"
+    local _url="https://raw.githubusercontent.com/${GITHUB_REPO:-shiyi-log/MTProxyL}/${_branch}/install.sh"
     local _branch_arg=""
     # Ветку указываем явно: список библиотек берётся из install.sh, и если он
     # с одной ветки, а файлы качаются с другой, установка падает на 404.

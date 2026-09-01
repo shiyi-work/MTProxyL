@@ -57,7 +57,7 @@ config_edit_mode = "api"
 # Systemd service name (default: mtproxyl-panel)
 # service_name = "mtproxyl-panel"
 # GitHub repository for update checks (default: Liafanx/MTProxyL)
-# github_repo = "Liafanx/MTProxyL"
+# github_repo = "shiyi-log/MTProxyL"
 #
 # GitHub API token (optional, but recommended).
 # Without a token, GitHub API allows only 60 requests/hour per IP — shared

@@ -261,7 +261,7 @@ func Load(path string) (*Config, error) {
 		cfg.Panel.ServiceName = "mtproxyl-panel"
 	}
 	if cfg.Panel.GithubRepo == "" {
-		cfg.Panel.GithubRepo = "Liafanx/MTProxyL"
+		cfg.Panel.GithubRepo = "shiyi-log/MTProxyL"
 	}
 
 	if cfg.Mtproxyl.ScriptPath == "" {

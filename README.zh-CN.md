@@ -28,7 +28,7 @@ MTProxyL 是一个用于部署、修复和维护 Telegram MTProto 代理的服�
 ## 安装与快速开始
 
 ```bash
-wget -qO /tmp/mtproxyl-install.sh https://raw.githubusercontent.com/Liafanx/MTProxyL/main/install.sh
+wget -qO /tmp/mtproxyl-install.sh https://raw.githubusercontent.com/shiyi-log/MTProxyL/main/install.sh
 sudo bash /tmp/mtproxyl-install.sh
 mtproxyl
 ```
@@ -182,7 +182,7 @@ mtproxyl panel purge
 
 ## 原作者与项目维护
 
-MTProxyL 由 **LiafanX** 创建并维护，项目主页为 [github.com/Liafanx/MTProxyL](https://github.com/Liafanx/MTProxyL)。本中文分支只补充界面和文档，不改变原项目的版权归属、MIT 许可证或上游组件许可证。
+MTProxyL 由 **LiafanX** 创建并维护。本中文发行仓库位于 [github.com/shiyi-log/MTProxyL](https://github.com/shiyi-log/MTProxyL)，原项目主页为 [github.com/Liafanx/MTProxyL](https://github.com/Liafanx/MTProxyL)。本中文分支只补充界面和文档，不改变原项目的版权归属、MIT 许可证或上游组件许可证。
 
 问题反馈、功能建议和代码贡献请提交到 GitHub 仓库的 Issues 或 Pull Requests。提交问题时请隐藏服务器地址、管理员凭据、Telegram token、私钥、完整代理链接和备份口令。
 
