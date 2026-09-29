@@ -52,7 +52,7 @@ def _sudo_hint(text: str) -> str:
     # правил, упирается именно в это. Общая формулировка тут бесполезна.
     markers = ("a password is required", "not allowed to execute", "may not run sudo")
     if any(m in text for m in markers):
-        return "\n\nБоту не хватает прав sudo на эту команду. Обновите их: mtproxyl tgbot install"
+        return "\n\n机器人没有执行此命令所需的 sudo 权限。请更新权限：mtproxyl tgbot install"
     return ""
 
 
@@ -76,12 +76,12 @@ async def run_bytes(*args: str, timeout: int = 120) -> bytes:
         except asyncio.TimeoutError:
             proc.kill()
             await proc.wait()
-            raise CliError(f"Команда не ответила за {timeout} с: mtproxyl {' '.join(args)}")
+            raise CliError(f"命令在 {timeout} 秒内没有响应：mtproxyl {' '.join(args)}")
 
     if proc.returncode != 0:
         out = raw_out.decode("utf-8", "replace")
         err = raw_err.decode("utf-8", "replace")
-        message = _last_meaningful(err, out) or f"код возврата {proc.returncode}"
+        message = _last_meaningful(err, out) or f"退出码 {proc.returncode}"
         raise CliError(strip_ansi(message) + _sudo_hint(err + out))
     return raw_out
 
@@ -99,13 +99,13 @@ async def run_json(*args: str, timeout: int = 120) -> Any:
     line = _first_json(out)
     if not line:
         raise CliError(
-            "MTProxyL ответил не JSON — возможно, установленная версия не знает "
-            f"команду «{' '.join(args)}». Обновите его: mtproxyl update"
+            "MTProxyL 返回的不是 JSON，可能是已安装版本不支持命令 "
+            f"“{' '.join(args)}”。请更新：mtproxyl update"
         )
     try:
         return json.loads(line)
     except ValueError as exc:
-        raise CliError(f"Не удалось разобрать ответ MTProxyL: {exc}") from exc
+        raise CliError(f"无法解析 MTProxyL 返回值：{exc}") from exc
 
 
 # ── Кэш коротких ответов ─────────────────────────────────────────────────────
@@ -248,7 +248,7 @@ async def secret_links(label: str) -> list[str]:
     out = await run("secret", "link", label, timeout=60)
     links = [ln.strip() for ln in out.splitlines() if ln.strip().startswith("tg://")]
     if not links:
-        raise CliError(f"MTProxyL не вернул ссылку для «{label}»")
+        raise CliError(f"MTProxyL 没有返回用户“{label}”的链接")
     return links
 
 

@@ -65,7 +65,7 @@ async def show_card(event: Message | CallbackQuery, label: str, note: str = "") 
     users = await cli.secrets()
     user = _find(users, label)
     if user is None:
-        await show_users(event, 0, "Пользователь исчез — список обновлён")
+        await show_users(event, 0, "用户已不存在，列表已刷新")
         return
     text = user_card(user)
     if note:
@@ -114,8 +114,8 @@ async def cb_user_add(call: CallbackQuery, state: FSMContext) -> None:
     await state.set_state(UserForm.add)
     await render(
         call,
-        "<b>Новый пользователь</b>\n\nПришлите имя сообщением.\n"
-        "Латиница, цифры, дефис и подчёркивание, до 32 символов.",
+        "<b>新建用户</b>\n\n请发送用户名。\n"
+        "只能包含拉丁字母、数字、连字符和下划线，最多 32 个字符。",
         kb.cancel("u:list:0"),
     )
 
@@ -126,8 +126,8 @@ async def do_user_add(message: Message, state: FSMContext) -> None:
     if not LABEL_RE.match(label):
         await render(
             message,
-            "⚠️ Имя не подходит: латиница, цифры, дефис и подчёркивание, до 32 символов.\n\n"
-            "Пришлите другое.",
+            "⚠️ 用户名格式不正确：只能包含拉丁字母、数字、连字符和下划线，最多 32 个字符。\n\n"
+            "请重新发送。",
             kb.cancel("u:list:0"),
         )
         return
@@ -137,7 +137,7 @@ async def do_user_add(message: Message, state: FSMContext) -> None:
     except Exception as exc:
         await report_error(message, exc)
         return
-    await send_link(message, label, f"✅ Добавлен <b>{esc(label)}</b>")
+    await send_link(message, label, f"✅ 已添加 <b>{esc(label)}</b>")
 
 
 # ── Включение, переименование, удаление ──────────────────────────────────────
@@ -151,14 +151,14 @@ async def cb_user_toggle(call: CallbackQuery) -> None:
     label, users = resolved
     user = _find(users, label) or {}
     enable = not user.get("enabled", True)
-    await render(call, f"⏳ {'Включаю' if enable else 'Выключаю'} {esc(label)}…")
+    await render(call, f"⏳ {'正在启用' if enable else '正在停用'} {esc(label)}…")
     try:
         await cli.secret_toggle(label, enable)
     except Exception as exc:
         await report_error(call, exc)
         await show_card(call, label)
         return
-    await show_card(call, label, "✅ Включён" if enable else "⛔ Выключен")
+    await show_card(call, label, "✅ 已启用" if enable else "⛔ 已停用")
 
 
 @router.callback_query(F.data.startswith("u:rename:"))
@@ -170,7 +170,7 @@ async def cb_user_rename(call: CallbackQuery, state: FSMContext) -> None:
     await ack(call)
     await state.set_state(UserForm.rename)
     await state.update_data(label=label)
-    await render(call, f"<b>Переименование · {esc(label)}</b>\n\nПришлите новое имя.",
+    await render(call, f"<b>重命名 · {esc(label)}</b>\n\n请发送新用户名。",
                  kb.cancel(f"u:show:{kb.key_for(label)}"))
 
 
@@ -180,8 +180,8 @@ async def do_user_rename(message: Message, state: FSMContext) -> None:
     data = await state.get_data()
     old = data.get("label", "")
     if not LABEL_RE.match(new):
-        await render(message, "⚠️ Имя не подходит: латиница, цифры, дефис и подчёркивание.\n\n"
-                              "Пришлите другое.",
+        await render(message, "⚠️ 用户名格式不正确：只能包含拉丁字母、数字、连字符和下划线。\n\n"
+                              "请重新发送。",
                      kb.cancel(f"u:show:{kb.key_for(old)}"))
         return
     await state.clear()
@@ -201,7 +201,7 @@ async def cb_user_del(call: CallbackQuery) -> None:
     label, _ = resolved
     key = kb.key_for(label)
     await ack(call)
-    await render(call, f"Удалить <b>{esc(label)}</b>?\n\nСсылка перестанет работать сразу.",
+    await render(call, f"确定删除 <b>{esc(label)}</b>？\n\n链接将立即失效。",
                  kb.confirm(f"u:delyes:{key}", f"u:show:{key}"))
 
 
@@ -212,23 +212,23 @@ async def cb_user_del_yes(call: CallbackQuery) -> None:
     if resolved is None:
         return
     label, _ = resolved
-    await render(call, f"⏳ Удаляю {esc(label)}…")
+    await render(call, f"⏳ 正在删除 {esc(label)}…")
     try:
         await cli.secret_remove(label)
     except Exception as exc:
         await report_error(call, exc)
         await show_users(call, 0)
         return
-    await show_users(call, 0, f"🗑 Удалён <b>{esc(label)}</b>")
+    await show_users(call, 0, f"🗑 已删除 <b>{esc(label)}</b>")
 
 
 # ── Лимиты ───────────────────────────────────────────────────────────────────
 
 LIMIT_PROMPT = {
-    "conns": ("Максимум одновременных соединений", "0 — без ограничения"),
-    "ips": ("Максимум уникальных адресов", "0 — без ограничения"),
-    "quota": ("Квота трафика в гигабайтах", "0 — без ограничения, дробное можно: 1.5"),
-    "expires": ("Дата окончания", "формат ГГГГ-ММ-ДД, слово «нет» — снять срок"),
+    "conns": ("最大并发连接数", "0 表示不限制"),
+    "ips": ("最大唯一地址数", "0 表示不限制"),
+    "quota": ("流量配额（GB）", "0 表示不限制，也可以使用小数，例如 1.5"),
+    "expires": ("结束日期", "格式为 YYYY-MM-DD，输入“无”可取消期限"),
 }
 
 
@@ -239,12 +239,12 @@ async def show_limits(event: Message | CallbackQuery, label: str, note: str = ""
     if note:
         lines += [note, ""]
     lines += [
-        f"<b>Лимиты · {esc(label)}</b>",
+        f"<b>限制 · {esc(label)}</b>",
         "",
-        f"Соединения: {user.get('max_conns') or 'без ограничения'}",
-        f"Адреса: {user.get('max_ips') or 'без ограничения'}",
-        f"Квота: {human_bytes(user['quota_bytes']) if user.get('quota_bytes') else 'без ограничения'}",
-        f"Срок: {esc(user.get('expires') or 'бессрочно')}",
+        f"连接数：{user.get('max_conns') or '不限制'}",
+        f"地址数：{user.get('max_ips') or '不限制'}",
+        f"配额：{human_bytes(user['quota_bytes']) if user.get('quota_bytes') else '不限制'}",
+        f"期限：{esc(user.get('expires') or '永久')}",
     ]
     await render(event, "\n".join(lines), kb.limits_menu(kb.key_for(label)))
 
@@ -273,20 +273,20 @@ async def cb_limit_edit(call: CallbackQuery, state: FSMContext) -> None:
         return
 
     if field == "clear":
-        await render(call, "⏳ Снимаю лимиты…")
+        await render(call, "⏳ 正在清除限制…")
         try:
             await cli.secret_limits(label, 0, 0, 0, "")
         except Exception as exc:
             await report_error(call, exc)
             await show_limits(call, label)
             return
-        await show_limits(call, label, "✅ Все лимиты сняты")
+        await show_limits(call, label, "✅ 已清除全部限制")
         return
 
     title, hint = LIMIT_PROMPT[field]
     await state.set_state(UserForm.limit)
     await state.update_data(label=label, field=field)
-    await render(call, f"<b>{title}</b>\nПользователь: {esc(label)}\n\n{hint}\n\nПришлите значение.",
+    await render(call, f"<b>{title}</b>\n用户：{esc(label)}\n\n{hint}\n\n请发送数值。",
                  kb.cancel(f"u:limits:{key}"))
 
 
@@ -301,7 +301,7 @@ async def do_limit_set(message: Message, state: FSMContext) -> None:
     user = _find(users, label)
     if user is None:
         await state.clear()
-        await show_users(message, 0, "Пользователь исчез, пока мы разговаривали")
+        await show_users(message, 0, "用户已不存在，列表已刷新")
         return
 
     conns = int(user.get("max_conns") or 0)
@@ -311,7 +311,7 @@ async def do_limit_set(message: Message, state: FSMContext) -> None:
 
     if field in ("conns", "ips"):
         if not value.isdigit():
-            await render(message, "⚠️ Нужно целое число, 0 — без ограничения.\n\nПришлите другое.", back)
+            await render(message, "⚠️ 请输入整数，0 表示不限制。\n\n请重新发送。", back)
             return
         if field == "conns":
             conns = int(value)
@@ -321,10 +321,10 @@ async def do_limit_set(message: Message, state: FSMContext) -> None:
         try:
             gigabytes = float(value.replace(",", "."))
         except ValueError:
-            await render(message, "⚠️ Нужно число гигабайт, 0 — без ограничения.\n\nПришлите другое.", back)
+            await render(message, "⚠️ 请输入 GB 数值，0 表示不限制。\n\n请重新发送。", back)
             return
         if gigabytes < 0:
-            await render(message, "⚠️ Отрицательной квоты не бывает.\n\nПришлите другое.", back)
+            await render(message, "⚠️ 配额不能为负数。\n\n请重新发送。", back)
             return
         quota = int(gigabytes * 1024 ** 3)
     elif field == "expires":
@@ -333,7 +333,7 @@ async def do_limit_set(message: Message, state: FSMContext) -> None:
         elif DATE_RE.match(value):
             expires = value
         else:
-            await render(message, "⚠️ Формат ГГГГ-ММ-ДД или слово «нет».\n\nПришлите другое.", back)
+            await render(message, "⚠️ 格式必须为 YYYY-MM-DD，或输入“无”。\n\n请重新发送。", back)
             return
 
     await state.clear()
@@ -342,7 +342,7 @@ async def do_limit_set(message: Message, state: FSMContext) -> None:
     except Exception as exc:
         await report_error(message, exc)
         return
-    await show_limits(message, label, "✅ Лимиты обновлены")
+    await show_limits(message, label, "✅ 限制已更新")
 
 
 # ── Ссылки и QR ──────────────────────────────────────────────────────────────
@@ -388,11 +388,11 @@ async def cmd_link(message: Message) -> None:
     if len(parts) == 2 and parts[1].strip():
         label = parts[1].strip()
         if _find(users, label) is None:
-            await show_users(message, 0, f"Пользователя <b>{esc(label)}</b> нет")
+            await show_users(message, 0, f"找不到用户 <b>{esc(label)}</b>")
             return
         await send_link(message, label)
         return
-    await render(message, "<b>Ссылки на прокси</b>\n\nВыберите пользователя.",
+    await render(message, "<b>代理链接</b>\n\n请选择用户。",
                  kb.users_page(users, 0, "l"))
 
 
@@ -405,7 +405,7 @@ async def cb_links_list(call: CallbackQuery, state: FSMContext) -> None:
     except Exception as exc:
         await report_error(call, exc)
         return
-    await render(call, "<b>Ссылки на прокси</b>\n\nВыберите пользователя.",
+    await render(call, "<b>代理链接</b>\n\n请选择用户。",
                  kb.users_page(users, int(call.data.split(":")[2]), "l"))
 
 

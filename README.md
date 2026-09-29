@@ -105,7 +105,7 @@ mtproxyl
    wget -qO /tmp/mtproxyl-install.sh https://raw.githubusercontent.com/Liafanx/MTProxyL/main/install.sh && sudo bash /tmp/mtproxyl-install.sh && source ~/.bashrc
    ```
 
-2. 按照设置向导操作 - 选择 `Только MTProto`、`Только WEB` 或
+2. 按照设置向导操作 - 选择 `仅 MTProto`、`仅 WEB` 或
 `MTProto + WEB`，然后配置所选传输
 
 3. 获取代理的链接（安装后显示）或：
@@ -165,7 +165,7 @@ mtproxyl 引擎后端 docker # 返回
 新名称，之前的持有者将被删除。当离开二进制文件时，建议
 删除引擎镜像 - Docker 本身保留在系统中。
 
-> 更新和降级版本的工作方式相同：`mtproxyl engine update <тег>`
+> 更新和降级版本的工作方式相同：`mtproxyl engine update <tag>`
 > 和 `mtproxyl engine rollback`。二进制文件保留了附近的先前版本
 > (`mtproxyl-telemt.prev`)，所以回滚不需要网络。
 
@@ -223,7 +223,7 @@ mtproxyl install --help # 完整的参数列表
 | `--api-port` | 1–65535 | 9091首免|引擎的 REST API - Web 面板通过它工作。不得与代理和指标端口相同。 |
 | `--host` |域或 IPv4 |您的公共地址 |在链接中放置什么内容 `tg://proxy?server=…`。在服务器之间传输域是有意义的，但 IP 不是：它与机器绑定在一起。 |
 | `--sni` |域 | `autoscout24.ru` | FakeTLS 域：代理将握手伪装成这样。假证书的长度是根据该域的真实证书自动选择的。 |
-| `--secret` | `метка:32 hex` 或简称 `32 hex` |将生成一个 |用户秘密。关键是重复——多少次，就有多少用户。如果没有标签，用户的名称将为 `default`。标签：拉丁字母、数字、连字符、下划线。 |
+| `--secret` | `<label>:32 hex` 或简称 `32 hex` |将生成一个 |用户秘密。关键是重复——多少次，就有多少用户。如果没有标签，用户的名称将为 `default`。标签：拉丁字母、数字、连字符、下划线。 |
 | `--ad-tag` | 32 十六进制 |没有|频道的广告标签（代理赞助商）。 |
 | `--mask` | `on`、`off` | `on` |流量屏蔽。 |
 | `--sni-policy` | `mask`、`drop`、`accept`、`reject_handshake` | `mask` |如何处理其他人的 SNI：重定向到掩码后端、静默关闭、按原样跳过或响应 TLS 拒绝。 |
@@ -315,7 +315,7 @@ mtproxyl migrate root@203.0.113.10 --dry-run # 显示将会发生什么
 > 安装时：域检查将转到 A 记录当前正在查找的位置。
 > 当它在旧服务器上时，Selfmask 和 HTTPS 都无法在新服务器上工作
 > 面板 - 其他所有东西都会移动，但这必须手动完成
-> (`mtproxyl selfmask setup`, `mtproxyl panel cert <домен>`)。 MTProxyL 检查
+> (`mtproxyl selfmask setup`, `mtproxyl panel cert <域名>`)。 MTProxyL 检查
 > 开始工作前进行记录，说出他们现在所在的位置，并再次询问。
 > 对于自签名证书 (`--selfmask-cert selfsigned`)，A 记录不
 > 是必需的，并且顺序并不重要。
@@ -546,7 +546,7 @@ mtproxyl block import list.txt append # 追加到当前，不重复
 >
 
 > **如何检查：**
-> - 内置实用程序：`mtproxyl pq-check ваш-домен.com`
+> - 内置实用程序：`mtproxyl pq-check your-domain.com`
 > - 菜单：**附加组件 → 检查 PQ 域**
 > - 或机器人：[@Sni_checker_bot](https://t.me/Sni_checker_bot)
 >
@@ -666,16 +666,16 @@ mtproxyl messages # 流日志
 ### 秘密（用户）
 
 ```bash
-mtprxyl Secret add alice # 添加用户
-mtproxyl 秘密删除 alice # 删除
-mtproxyl 秘密列表 # 有流量的列表
-mtproxyl 秘密旋转 alice # 新密钥
-mtproxyl 秘密启用 alice # 启用
-mtproxyl 秘密禁用 alice # 禁用
-mtproxyl 秘密链接 alice # 链接 tg:// （所有工作类型）
-mtproxyl 秘密克隆爱丽丝鲍勃 # 克隆
-mtproxyl 秘密重命名爱丽丝鲍勃 # 重命名
-mtproxyl 秘密限制 alice # 限制
+mtproxyl secret add alice # 添加用户
+mtproxyl secret remove alice # 删除
+mtproxyl secret list # 有流量的列表
+mtproxyl secret rotate alice # 新密钥
+mtproxyl secret enable alice # 启用
+mtproxyl secret disable alice # 禁用
+mtproxyl secret link alice # 链接 tg://（所有工作类型）
+mtproxyl secret clone alice bob # 克隆
+mtproxyl secret rename alice bob # 重命名
+mtproxyl secret limits alice # 限制
 mtproxyl secret setlimits alice 100 5 10G 2026-12-31
 mtproxyl 秘密广告标签 alice 0123… # 自己的广告标签（32 十六进制）
 mtproxyl 秘密广告标签 alice 删除 # ...并将其删除
@@ -707,7 +707,7 @@ mtproxyl 秘密广告标签 alice 删除 # ...并将其删除
 ```bash
 mtproxyl port 443 # 更改端口
 mtproxyl ip auto # 重置 IP
-mtproxy 域名 cloudflare.com # FakeTLS 域名
+mtproxyl domain cloudflare.com # FakeTLS 域名
 mtproxyl mask-backend 127.0.0.1:8443   # Mask backend
 mtproxyl sni-policy mask # SNI-policy: mask, drop,
                                        # accept, reject_handshake
@@ -718,9 +718,9 @@ mtproxyl config # 显示 config.toml
 这是面板在 **代理设置** 部分中显示和编辑的内容：
 
 ```bash
-mtproxyl 设置列表 # 所有设置及其值
-mtprxyl 设置列表 --json # 与机器可读相同
-mtproxyl 设置 set PROXY_PORT 443 # 更改（检查值）
+mtproxyl settings list # 所有设置及其值
+mtproxyl settings list --json # 与机器可读相同
+mtproxyl settings set PROXY_PORT 443 # 更改（检查值）
 ```
 
 可用密钥：`PROXY_PORT`、`PROXY_DOMAIN`、`CUSTOM_IP`、`AD_TAG`、
@@ -776,7 +776,7 @@ mtproxyl engine backend docker # 将引擎返回到容器中
 ```bash
 mtproxyl expert set censorship mask_relay_max_bytes 5242880
 mtproxyl expert set server client_mss tspu
-mtproxyl Expert Set --raw <секция> <ключ> <значение> # 目录外参数
+mtproxyl expert set --raw <section> <key> <value> # 目录外参数
 mtproxyl expert list
 mtproxyl expert clear all
 mtproxyl expert edit
@@ -909,7 +909,7 @@ mtproxyl pq-check example.com:8443 # 在非标准端口上
 显示的内容没有国家、城市和提供商。
 
 ```bash
-mtprxyl geoip install # 下载 GeoLite2 数据库 (城市 + ASN)
+mtproxyl geoip install # 下载 GeoLite2 数据库（城市 + ASN）
 mtproxyl geoip 状态 # 状态
 mtproxyl geoip 删除 # 删除
 ```
@@ -931,15 +931,15 @@ mtproxyl geoip 删除 # 删除
 mtproxyl geoblock add ir # 将一个国家添加到所选列表中
 mtproxyl geoblock remove ir # 从列表中删除一个国家
 mtproxyl geoblock 模式白名单 # 仅允许选定的国家/地区
-mtprxyl geoblock 模式黑名单 # 阻止选定的国家/地区
-mtprxyl geoblock list # 国家列表和规则状态
+mtproxyl geoblock mode blacklist # 阻止选定的国家/地区
+mtproxyl geoblock list # 国家列表和规则状态
 mtproxyl geoblock reapply # 手动重新申请
-mtproxyl上游列表#上游路由
+mtproxyl upstream list # 上游路由
 mtproxyl upstream add warp socks5 127.0.0.1:40000
 ```
 
-参数 `upstream add`：`<имя> <тип> <адрес> [登录名] [密码] [权重]
-[界面] [区域]`. Типы — `direct`, `socks5`, `socks4`, `shadowsocks`：
+参数 `upstream add`：`<名称> <类型> <地址> [登录名] [密码] [权重]
+[界面] [区域]`. 类型 — `direct`、`socks5`、`socks4`、`shadowsocks`：
 
 ```bash
 # 通过特定接口直接输出
@@ -951,7 +951,7 @@ mtproxyl upstream add s4 socks4 10.0.0.8:1080 telemt
 # Shadowsocks：方法和密码已经在其中，而不是 ss-URL。
 # 仅当 ME 关闭时才有效：
 #   mtproxyl expert set general use_middle_proxy false
-mtprxyl 上游添加 ss Shadowsocks 'ss://2022-blake3-aes-256-gcm:PASSWORD@10.0.0.1:8388'
+mtproxyl upstream add ss shadowsocks 'ss://2022-blake3-aes-256-gcm:PASSWORD@10.0.0.1:8388'
 
 # 仅针对标记为我或 fetch 的请求进行路由
 mtproxyl upstream add tagged socks5 10.0.0.9:1080 "" "" 20 "" me,fetch
@@ -1038,10 +1038,10 @@ mtproxyl dc 阈值关闭 # 无警告：表存在，无警报
 
 mtproxyl 可用性状态 # 最新判决、目标、配额、阈值
 mtproxyl 可用性检查 # 立即检查
-mtprxyl 可用性详细信息 # 带有探测器列表的判决 (JSON)
+mtproxyl availability details # 带有探测器列表的判决（JSON）
 mtproxyl 可用性 on|off # 预定检查
 mtproxyl Availability Interval 30 # 检查周期，1..1440 分钟
-mtproxyl 可用性令牌 X # Globalping 令牌（--clear 以删除）
+mtproxyl availability token X # Globalping Token（--clear 以删除）
 ```
 
 `traffic --json` 在其响应中有两个标志来确定数字的含义：
@@ -1085,19 +1085,19 @@ mtproxyl update-check # 是否有新版本（JSON，无需root）
 ### 网页面板
 
 ```bash
-mtproxyl 面板状态 # 面板状态
-mtproxyl 面板安装 # 安装/重新安装
-mtproxyl 面板更新 # 更新到最新版本，无任何疑问
-mtproxy面板重启#重启
-mtprxyl panel disable # 关闭而不删除（从自动运行中删除）
+mtproxyl panel status # 面板状态
+mtproxyl panel install # 安装/重新安装
+mtproxyl panel update # 更新到最新版本，无需确认
+mtproxyl panel restart # 重启
+mtproxyl panel disable # 关闭而不删除（从自动运行中删除）
 mtproxyl panel enable # 启用返回
-mtproxyl 面板密码 # 更改管理员密码
+mtproxyl panel password # 更改管理员密码
 mtproxyl panel cert # 颁发 Let's Encrypt 证书
 mtproxyl panel grant # 重新发出当前命令的 sudo 权限
-mtproxy面板卸载#删除
+mtproxyl panel uninstall # 删除
 ```
 
-`panel cert [домен] [email]`可以在80端口繁忙时颁发证书：
+`panel cert [domain] [email]`可以在80端口繁忙时颁发证书：
 如果 Selfmask 存根正在工作，则通过其 Webroot 检查域并
 没有必要阻止任何事情；否则端口 80 持有者停止在
 释放时间并跑回来。证书作为副本发送给专家组
@@ -1183,8 +1183,8 @@ mtproxyl tune clear all
 ### 复活者（模式/检测）
 
 ```bash
-mtprxyl mode # 当前模式 (manager|reanimator)
-mtproxyl模式管理器#切换到管理器
+mtproxyl mode # 当前模式（manager|reanimator）
+mtproxyl mode manager # 切换到 Manager
 mtproxyl mode reanimator #切换到Reanimator（会询问容器）
 mtproxyl 模式 reanimator 删除 # ...并立即删除您的容器
 mtproxyl 模式再生器停止 # ...停止，但离开
@@ -1270,7 +1270,7 @@ SYN限制器被代理端口过滤，完全不影响WEB**。域名位于
 - **您的域具有此服务器的 A 记录。** 在启用之前进行检查。布局中
 `shared` 它必须与屏蔽域不同：
 FakeTLS 客户端将其域名准确发送到 SNI，匹配后会将其引导至 nginx
-而不是发动机。默认子域是 `web.<домен Selfmask>`。 U
+而不是引擎。默认子域是 `web.<Selfmask 域名>`。
 像 DuckDNS 这样的免费服务，这样的子域可以自行解析，一个单独的
 不需要A记录；您需要将其添加到您的 DNS。
 - **Selfmask是可选的。** WEB独立部署所选站点，
@@ -1294,7 +1294,7 @@ Selfmask证书不适合WEB：WEB客户端检查信任链。
 - **来自一个目录的存根站点。** 引擎在启动时收集它的快照并
 成功重新加载配置后，它会返回在它们之间添加的文件
 为 404，直到下一次快照更新。
-它不会在内部将 `/раздел/` 这样的地址带到 `index.html` 中，因此中的链接
+它不会在内部将 `/section/` 这样的地址带到 `index.html` 中，因此其中的链接
 存根必须指向整个文件。域名上的 nginx 屏蔽了这些
 没有任何限制，区别是“一个域的整个页面，
 否则，不行。”内置简单的自定义模板，只需一个
@@ -1360,7 +1360,7 @@ mtproxyl install --mode manager --port 443 \
 ```
 
 `--web` 需要 `--selfmask`：从那里获取域、证书和存根。
-移动命令生成器 (`Обновление → Экспорт аргументов`) 添加按键
+移动命令生成器（`更新 → 导出参数`）添加按键
 WEB本身，因此在新服务器上它将与其他服务器一起上升。
 
 ### 专家参数
@@ -1493,7 +1493,7 @@ mtproxyl nft zapret2-wscale # 检查 wscale
 ### 附加端口
 
 除了代理端口之外，zapret2 还可以附加到任意数量的端口和范围 -
-菜单 `[7] → [2] → Настройки → Доп. порты`，格式 `8443,9000-9100`。代理端口
+菜单 `[7] → [2] → 设置 → 附加端口`，格式 `8443,9000-9100`。代理端口
 代替他自己。在 `--filter-tcp` 中，列表用逗号分隔，在 NFT 规则中 -
 匿名集。
 
@@ -1706,8 +1706,8 @@ mask-backend，因此域不会在“外部”打开 - 这是预期的行为。
 |标准配置| `/opt/mtproxyl-nginx/conf/nginx.conf` |自动生成|
 |用户配置 | `/opt/mtproxyl/nginx-custom.conf` |一旦启用，就属于用户 |
 |网站 | `/var/www/mtproxyl-selfmask/` | HTML 存根或模板 |
-|证书（LE）| `/etc/letsencrypt/live/<домен>/` |让我们加密（自动续订）|
-|证书（本人）| `/opt/mtproxyl-nginx/selfsigned/<домен>/` |自签名，10 年 |
+|证书（LE）| `/etc/letsencrypt/live/<域名>/` |Let's Encrypt（自动续订）|
+|证书（自签名）| `/opt/mtproxyl-nginx/selfsigned/<域名>/` |自签名，10 年 |
 |服务 | `mtproxyl-pq-nginx.service` |系统单元 |
 
 ### 自定义 nginx.conf
@@ -1778,17 +1778,17 @@ TCP 路由，在 WEB Proxy 或 Selfmask 菜单中启用用户配置
 浏览器，并且机器人已关闭。
 
 ```bash
-mtproxyl 可用性状态 # 判决、目标、配额、阈值
-mtproxyl 可用性检查 # 立即检查（每分钟不超过一次）
+mtproxyl availability status # 判决、目标、配额、阈值
+mtproxyl availability check # 立即检查（每分钟不超过一次）
 # 预定检查的 mtproxyl 可用性
-mtproxyl 可用性于 30 # 相同，立即与期
-mtproxyl 可用性关闭 # 仅手动
-mtproxyl 可用间隔 # 当前周期和下次检查时间
-mtproxylavailabilityinterval 30 # 每30分钟检查一次
-mtproxyl 可用性代币 <токен> # 配额 250 → 每小时 500 个积分
+mtproxyl availability on # 启用定时检查
+mtproxyl availability off # 仅手动
+mtproxyl availability interval # 当前周期和下次检查时间
+mtproxyl availability interval 30 # 每 30 分钟检查一次
+mtproxyl availability token <token> # 配额 250 → 每小时 500 个积分
 ```
 
-**检查周期。** `mtproxyl availability interval <минуты>`，从 1 到 1440。
+**检查周期。** `mtproxyl availability interval <minutes>`，从 1 到 1440。
 该值被硬编码到定时器单元中，因此该命令立即覆盖它并
 显示新时期的贷款成本。没有争论——只是
 显示当前周期和下次检查的时间。可用相同值
@@ -2097,14 +2097,14 @@ sh install-panel.sh install
 ```
 
 安装程序询问端口（默认8080），安装后面板
-可在 `https://<ваш-сервер>:8080` 购买。
+可在 `https://<服务器地址>:8080` 访问。
 
 安装程序单独询问将套接字绑定到哪里：到所有接口或
 仅在 `127.0.0.1` 上。在第二种情况下，无法从外部访问面板 - 端口不可用
 它完全服从，没有什么可以暴力破解的，但是他们通过 ssh 隧道访问它：
 
 ```bash
-ssh -L 8080:127.0.0.1:8080 <пользователь>@<ваш-сервер>
+ssh -L 8080:127.0.0.1:8080 <用户名>@<服务器地址>
 # 在浏览器中打开 http://127.0.0.1:8080
 ```
 
@@ -2184,7 +2184,7 @@ sudo-rs，其 `visudo` 尚不支持 sudoers 参数中的 `*`。
 
 ## 过时的 iOS 修复
 
-> 通过菜单 `[7] NFT → [12] Устаревшие настройки` 可用。
+> 通过菜单 `[7] NFT → [12] 过时设置` 可用。
 > 使用 **Zapret2 修复** 或 **Smart By-MEKO** 时，不需要这些修复。
 
 ### 选项 1 - TCP 保活
@@ -2221,12 +2221,12 @@ WEB 部分被完全覆盖：`[web]` 中有 3 个键，`[web.limits]` 中有 46 �
 也许这就是为什么他们有 `--raw` 的原因：
 
 ```bash
-mtproxyl 专家集 --raw <секция> <ключ> <значение>
+mtproxyl expert set --raw <section> <key> <value>
 ```
 
 该值未被检查 - 您对此负责，MTProxyL 检查
 只有登记表。其他一切都如常进行：这对夫妇住在
-`expert.conf`，在 `expert list` 中可见，通过“专家清除 <секция>”删除
+`expert.conf`，在 `expert list` 中可见，通过“专家清除 <section>”删除
 `关键字`。不能在 TOML 中裸写的键（例如，用点），
 写在引号中 - 否则 TOML 会将其读取为嵌套的路径
 表，而不是作为键。

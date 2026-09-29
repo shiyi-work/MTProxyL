@@ -23,16 +23,16 @@ from . import config, handlers_ops, handlers_users, notify
 log = logging.getLogger("mtproxyl-tgbot")
 
 COMMANDS = [
-    BotCommand(command="menu", description="Главное меню"),
-    BotCommand(command="status", description="Состояние прокси"),
-    BotCommand(command="users", description="Пользователи"),
-    BotCommand(command="link", description="Ссылка и QR-код"),
-    BotCommand(command="traffic", description="Трафик"),
-    BotCommand(command="availability", description="Доступность из России"),
-    BotCommand(command="check", description="Проверить доступность сейчас"),
-    BotCommand(command="backup", description="Бэкап в чат"),
-    BotCommand(command="settings", description="Уведомления и таймеры"),
-    BotCommand(command="help", description="Все команды"),
+    BotCommand(command="menu", description="主菜单"),
+    BotCommand(command="status", description="代理状态"),
+    BotCommand(command="users", description="用户"),
+    BotCommand(command="link", description="链接和二维码"),
+    BotCommand(command="traffic", description="流量"),
+    BotCommand(command="availability", description="俄罗斯可用性"),
+    BotCommand(command="check", description="立即检查可用性"),
+    BotCommand(command="backup", description="备份到聊天"),
+    BotCommand(command="settings", description="通知和定时器"),
+    BotCommand(command="help", description="全部命令"),
 ]
 
 
@@ -46,9 +46,9 @@ class AdminOnly(BaseMiddleware):
         if user is None or user.id not in admins:
             log.warning("отклонён апдейт от %s", getattr(user, "id", "?"))
             if isinstance(event, Message):
-                await event.answer("Этот бот обслуживает только своего администратора.")
+                await event.answer("此机器人只服务配置的管理员。")
             elif isinstance(event, CallbackQuery):
-                await event.answer("Нет доступа", show_alert=True)
+                await event.answer("无权访问", show_alert=True)
             return None
         return await handler(event, data)
 
@@ -91,7 +91,7 @@ async def on_error(event: ErrorEvent, bot: Bot) -> bool:
             # bot приходит аргументом: у ErrorEvent своего bot нет, и обращение
             # к нему роняло сам обработчик ошибок.
             await bot.send_message(
-                chat, "⚠️ Что-то пошло не так. Откройте меню заново: /menu")
+                chat, "⚠️ 操作失败，请重新打开菜单：/menu")
         except TelegramAPIError:
             pass
     return True
@@ -104,11 +104,11 @@ async def main() -> int:
     )
     cfg = config.load(force=True)
     if not cfg.token:
-        log.error("В %s нет токена. Настройте бота: mtproxyl tgbot setup", config.CONFIG_PATH)
+        log.error("在 %s 中没有 Token。请配置机器人：mtproxyl tgbot setup", config.CONFIG_PATH)
         return 1
     if not cfg.admins:
-        log.error("В %s нет ни одного администратора: бот никого не пустит. "
-                  "Настройте: mtproxyl tgbot setup", config.CONFIG_PATH)
+        log.error("在 %s 中没有管理员，机器人不会允许任何人进入。"
+                  "请配置：mtproxyl tgbot setup", config.CONFIG_PATH)
         return 1
 
     # Прокси задан — весь разговор с Telegram идёт через него. Схему socks5://

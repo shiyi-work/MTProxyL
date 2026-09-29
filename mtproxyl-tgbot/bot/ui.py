@@ -180,16 +180,16 @@ async def report_error(event: Message | CallbackQuery, exc: Exception) -> None:
         text = f"⚠️ {esc(exc)}"
     else:
         log.exception("необработанная ошибка")
-        text = f"⚠️ Внутренняя ошибка: {esc(type(exc).__name__)}"
+        text = f"⚠️ 内部错误：{esc(type(exc).__name__)}"
     if isinstance(event, CallbackQuery):
         # Через ack, а не напрямую: подтверждение могло уже протухнуть, и
         # сообщать об ошибке падением поверх ошибки — плохая идея.
-        await ack(event, "Не получилось")
+        await ack(event, "操作失败")
     await notice(event, text)
 
 
 def stale_button() -> str:
     return (
-        "Кнопка из старого меню — бот с тех пор перезапускался.\n"
-        "Откройте меню заново: /menu"
+        "此按钮来自旧菜单，机器人可能已经重启。\n"
+        "请重新打开菜单：/menu"
     )

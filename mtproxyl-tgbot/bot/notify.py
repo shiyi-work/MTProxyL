@@ -86,18 +86,18 @@ async def check_dc(bot: Bot, state: dict) -> None:
     if bad:
         listing = ", ".join(f"DC {d.get('dc')} — {int(d.get('coverage_pct') or 0)}%" for d in weak[:6])
         text = (
-            f"🔴 <b>Связь с дата-центрами Telegram просела</b>\n\n"
-            f"Покрытие {coverage}% при пороге {threshold}%: живых писателей "
-            f"{report.get('alive_writers', 0)} из {report.get('required_writers', 0)}.\n"
+            f"🔴 <b>Telegram 数据中心连接质量下降</b>\n\n"
+            f"覆盖率 {coverage}%，阈值 {threshold}%：存活写入器 "
+            f"{report.get('alive_writers', 0)}/{report.get('required_writers', 0)}。\n"
         )
         if listing:
-            text += f"Просели: {esc(listing)}\n"
-        text += "\nПодробнее — /dc"
+            text += f"下降项：{esc(listing)}\n"
+        text += "\n详情：/dc"
     else:
         text = (
-            f"🟢 <b>Связь с дата-центрами восстановилась</b>\n\n"
-            f"Покрытие {coverage}% — писателей {report.get('alive_writers', 0)} "
-            f"из {report.get('required_writers', 0)}."
+            f"🟢 <b>Telegram 数据中心连接已恢复</b>\n\n"
+            f"覆盖率 {coverage}% — 写入器 {report.get('alive_writers', 0)}/"
+            f"{report.get('required_writers', 0)}。"
         )
     await broadcast(bot, text)
 
@@ -133,17 +133,17 @@ async def check_availability(bot: Bot, state: dict) -> None:
     target = (report.get("target") or {}).get("host") or "?"
     if bad:
         text = (
-            f"{icon} <b>Доступность из России упала</b>\n\n"
-            f"{percentage:.0f}% — дошли {result.get('success_probes', 0)} из "
-            f"{result.get('total_probes', 0)} зондов, порог {threshold}%.\n"
-            f"Цель: <code>{esc(target)}</code>\n\n"
-            f"Подробнее по зондам — /availability"
+            f"{icon} <b>俄罗斯可用性下降</b>\n\n"
+            f"{percentage:.0f}% — {result.get('success_probes', 0)}/"
+            f"{result.get('total_probes', 0)} 个探针成功，阈值 {threshold}%。\n"
+            f"目标：<code>{esc(target)}</code>\n\n"
+            f"探针详情：/availability"
         )
     else:
         text = (
-            f"🟢 <b>Доступность вернулась</b>\n\n"
-            f"{percentage:.0f}% — дошли {result.get('success_probes', 0)} из "
-            f"{result.get('total_probes', 0)} зондов."
+            f"🟢 <b>俄罗斯可用性已恢复</b>\n\n"
+            f"{percentage:.0f}% — {result.get('success_probes', 0)}/"
+            f"{result.get('total_probes', 0)} 个探针成功。"
         )
     await broadcast(bot, text)
 
@@ -170,15 +170,15 @@ async def check_proxy(bot: Bot, state: dict) -> None:
 
     if running:
         text = (
-            "🟢 <b>Прокси снова работает</b>\n\n"
-            f"Порт <code>{esc(status.get('port', '?'))}</code>, "
-            f"соединений {esc(status.get('connections', 0))}."
+            "🟢 <b>代理已恢复运行</b>\n\n"
+            f"端口 <code>{esc(status.get('port', '?'))}</code>，"
+            f"连接数 {esc(status.get('connections', 0))}。"
         )
     else:
         text = (
-            "🔴 <b>Прокси не отвечает</b>\n\n"
-            f"Порт <code>{esc(status.get('port', '?'))}</code> не слушает.\n"
-            "Запустить: /start_proxy"
+            "🔴 <b>代理无响应</b>\n\n"
+            f"端口 <code>{esc(status.get('port', '?'))}</code> 未监听。\n"
+            "启动：/start_proxy"
         )
     await broadcast(bot, text)
 
@@ -189,12 +189,12 @@ def _limit_reason(user: dict) -> str | None:
     quota = int(user.get("quota_bytes") or 0)
     used = int(user.get("total_bytes") or 0)
     if quota and used >= quota:
-        return f"израсходована квота {human_bytes(quota)}"
+        return f"流量配额已用尽（{human_bytes(quota)}）"
     expires = str(user.get("expires") or "")
     if expires:
         try:
             if datetime.fromisoformat(expires.replace("Z", "+00:00")).date() < date.today():
-                return f"истёк срок ({expires})"
+                return f"已过期（{expires}）"
         except ValueError:
             pass
     # Просто выключенный секрет сюда не попадает: его выключили руками, и
@@ -222,9 +222,9 @@ async def check_limits(bot: Bot, state: dict) -> None:
     if not seeded or not fresh:
         return
 
-    lines = ["🎚 <b>Лимиты пользователей</b>", ""]
+    lines = ["🎚 <b>用户限制</b>", ""]
     lines += [f"• <b>{esc(label)}</b> — {esc(reason)}" for label, reason in fresh]
-    lines += ["", "Изменить: /users"]
+    lines += ["", "修改：/users"]
     await broadcast(bot, "\n".join(lines))
 
 
@@ -258,26 +258,26 @@ async def check_autobackup(bot: Bot, state: dict) -> None:
         items = await cli.backups()
     except CliError as exc:
         if cfg.notify_on("backup"):
-            await broadcast(bot, f"⚠️ <b>Автобэкап не удался</b>\n\n{esc(exc)}")
+            await broadcast(bot, f"⚠️ <b>自动备份失败</b>\n\n{esc(exc)}")
         return
 
     newest = max(items, key=lambda i: i.get("mtime") or 0) if items else None
     if not newest:
         if cfg.notify_on("backup"):
-            await broadcast(bot, "⚠️ <b>Автобэкап</b>: архив создан, но список пуст")
+            await broadcast(bot, "⚠️ <b>自动备份</b>：备份已创建，但列表为空")
         return
 
     name = newest.get("name", "")
     size = human_bytes(newest.get("size"))
     if cfg.notify_on("backup"):
-        await broadcast(bot, f"💾 <b>Автобэкап готов</b>\n\n<code>{esc(name)}</code> · {size}")
+        await broadcast(bot, f"💾 <b>自动备份已完成</b>\n\n<code>{esc(name)}</code> · {size}")
     if not auto.get("send_file", True):
         return
 
     try:
         data = await cli.run_bytes("backup", "cat", name, timeout=300)
     except CliError as exc:
-        await broadcast(bot, f"⚠️ Архив собран, но прислать не вышло: {esc(exc)}")
+        await broadcast(bot, f"⚠️ 备份已创建，但发送失败：{esc(exc)}")
         return
 
     from aiogram.types import BufferedInputFile

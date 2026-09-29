@@ -67,20 +67,52 @@ sh install-panel.sh install --from-source=dev
 将保留。 MTProxyL 本身还组装了远程通信引擎。如果没有 Docker，你将需要
 Go 1.25+ 和 Node.js 20+。在这两种情况下，您都需要 `git`。
 
+### 使用 GitHub Container Registry 镜像
+
+面板镜像由 GitHub Actions 自动构建并发布到 GHCR：
+
+```text
+ghcr.io/shiyi-log/mtproxyl-panel
+```
+
+Pull Request 只验证多架构构建，不会发布镜像；`main` 分支和版本标签会
+发布 `linux/amd64`、`linux/arm64` 镜像，并生成提交 SHA 标签。公开镜像无需
+登录即可拉取：
+
+```bash
+docker pull ghcr.io/shiyi-log/mtproxyl-panel:latest
+```
+
+使用宿主机网络和只读配置启动面板（证书、缓存等数据保存在宿主机）：
+
+```bash
+docker run -d \
+  --name mtproxyl-panel \
+  --network host \
+  --restart unless-stopped \
+  -v /etc/mtproxyl-panel/config.toml:/etc/mtproxyl-panel/config.toml:ro \
+  -v /var/lib/mtproxyl-panel:/var/lib/mtproxyl-panel \
+  ghcr.io/shiyi-log/mtproxyl-panel:latest
+```
+
+配置中的 `telemt.url` 必须指向容器可访问的引擎 API。使用
+`network_mode: host` 时可以直接使用宿主机地址；如果使用自定义网络，
+请改为对应的服务名和端口。镜像的发布不包含任何服务器配置、密码或密钥。
+
 当 CLI 未提供时，`mtproxyl panel install` 自行选择此路径
 `main`：面板版本是从 `main` 编译的，不包含来自您分支的编辑，因此
 安装它会被认为是错误代码的“成功”安装。关于 `main`
 安装了一个版本，并且仅当没有版本时才提供源构建。
 
 安装面板后，安装程序询问默认端口是否为 8080
-可在 `https://<адрес сервера>:8080` 购买。
+可在 `https://<服务器地址>:8080` 访问。
 
 ### 仅限本地机器
 
 安装程序单独询问在哪里绑定套接字：
 
 - **从所有界面**（默认）- 从 Internet 打开面板；
-- **仅来自本机** - `listen = "127.0.0.1:<порт>"`，端口不是外部的
+- **仅来自本机** - `listen = "127.0.0.1:<端口>"`，端口不会对外监听
 根本不听。
 
 第二个选项关闭整个面板与互联网的连接：从外部看不到任何东西。
@@ -88,7 +120,7 @@ Go 1.25+ 和 Node.js 20+。在这两种情况下，您都需要 `git`。
 ssh隧道：
 
 ```bash
-ssh -L 8080:127.0.0.1:8080 <пользователь>@<адрес сервера>
+ssh -L 8080:127.0.0.1:8080 <用户名>@<服务器地址>
 ```
 
 并在浏览器中打开 `http://127.0.0.1:8080`。
@@ -127,7 +159,7 @@ panel cert` 将对此发出警告：无法通过域访问它。如果面板晚�
 面板自己的 ACME 在启动和每次更新时都需要一个端口，并且它
 可以为 Selfmask 存根提供域验证，或者释放端口
 几秒钟。安装程序会警告您并立即提供版本
-安装后；您可以使用命令 `mtproxyl panel cert <домен>` 重复它或
+安装后；您可以使用命令 `mtproxyl panel cert <域名>` 重复它或
 通过选择 MTProxyL 面板菜单中的“颁发证书”项。
 
 ### 管理
@@ -135,8 +167,8 @@ panel cert` 将对此发出警告：无法通过域访问它。如果面板晚�
 通过 MTProxyL：
 
 ```bash
-mtproxyl 面板状态 # 状态
-mtproxyl 面板重新启动 # 重新启动
+mtproxyl panel status # 状态
+mtproxyl panel restart # 重启
 mtproxyl panel uninstall #卸载（会询问是否保留配置和数据）
 ```
 
@@ -367,7 +399,7 @@ use_sudo = true
 mtproxyl 设置 set AVAILABILITY_INTERVAL 15 # 周期，分钟
 mtproxyl 设置 set AVAILABILITY_PROBES 20 # 要检查的探针，最多 50 个
 mtproxyl settings set AVAILABILITY_THRESHOLD 50 # bot 中的通知阈值, %
-mtproxyl 可用性代币 <токен> # 配额 250 → 每小时 500 个积分
+mtproxyl 可用性代币 <token> # 配额 250 → 每小时 500 个积分
 ```
 
 Globalping 每小时释放 250 个积分（带代币 500 个），1 个探针 - 1 个
