@@ -25,10 +25,10 @@ defaults:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.repository == 'shiyi-work/MTProxyL' && github.actor == 'shiyi-log' && github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]')) || fromJSON('["ubuntu-latest"]') }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup Go
         uses: actions/setup-go@v6
@@ -70,10 +70,10 @@ jobs:
           working-directory: mtproxyl-panel
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.repository == 'shiyi-work/MTProxyL' && github.actor == 'shiyi-log' && github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]')) || fromJSON('["ubuntu-latest"]') }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -126,13 +126,13 @@ jobs:
   # The bash side of MTProxyL is not covered by the workflows above; a syntax
   # check is cheap insurance for the headless-mode patch the panel depends on.
   shellcheck:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.repository == 'shiyi-work/MTProxyL' && github.actor == 'shiyi-log' && github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]')) || fromJSON('["ubuntu-latest"]') }}
     defaults:
       run:
         working-directory: .
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Bash syntax check
         run: |
