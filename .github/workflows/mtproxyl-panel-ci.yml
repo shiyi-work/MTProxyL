@@ -25,7 +25,7 @@ defaults:
 
 jobs:
   lint:
-    runs-on: ${{ github.repository_owner == 'shiyi-work' && github.actor == 'shiyi-log' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.repository_owner == 'shiyi-work' && github.actor == 'shiyi-log' && github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]')) || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -70,7 +70,7 @@ jobs:
           working-directory: mtproxyl-panel
 
   build:
-    runs-on: ${{ github.repository_owner == 'shiyi-work' && github.actor == 'shiyi-log' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.repository_owner == 'shiyi-work' && github.actor == 'shiyi-log' && github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]')) || 'ubuntu-latest' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -126,7 +126,7 @@ jobs:
   # The bash side of MTProxyL is not covered by the workflows above; a syntax
   # check is cheap insurance for the headless-mode patch the panel depends on.
   shellcheck:
-    runs-on: ${{ github.repository_owner == 'shiyi-work' && github.actor == 'shiyi-log' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.repository_owner == 'shiyi-work' && github.actor == 'shiyi-log' && github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && fromJSON('["self-hosted", "Linux", "X64", "cloud", "lightsail"]')) || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: .
