@@ -26,6 +26,9 @@ on:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      id-token: write
     name: Сборка ${{ matrix.arch }}
     runs-on: ubuntu-latest
     strategy:
@@ -34,6 +37,12 @@ jobs:
         arch: [amd64, arm64]
 
     steps:
+      - name: Require an authorized workflow ref before building
+        if: ${{ github.repository_owner == 'shiyi-work' && !(github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
+        shell: bash
+        run: |
+          echo "::error::Select main as the workflow ref and use the release inputs for the target revision."
+          exit 1
       - name: Забрать форк warpscout
         uses: actions/checkout@v4
         with:
@@ -76,9 +85,23 @@ jobs:
           tar czf "${ARCHIVE}" warpscout
           echo "ARCHIVE=${ARCHIVE}" >> "$GITHUB_ENV"
 
-      - name: Загрузка артефакта
-        uses: actions/upload-artifact@v4
+      - name: Load only the artifact action from this workflow revision
+        if: ${{ github.repository == 'shiyi-work/MTProxyL' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
+          path: .artifact-tool
+          sparse-checkout: .github/actions/s3-artifact
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Загрузка артефакта
+        if: ${{ github.repository == 'shiyi-work/MTProxyL' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
+        uses: ./.artifact-tool/.github/actions/s3-artifact
+        with:
+          operation: upload
+          bucket: ${{ vars.S3_ARTIFACT_BUCKET }}
+          region: ${{ vars.S3_ARTIFACT_REGION }}
+          role-arn: ${{ vars.S3_ARTIFACT_ROLE_ARN }}
           name: warpscout-${{ matrix.arch }}
           path: ${{ env.ARCHIVE }}
           retention-days: 7
@@ -86,15 +109,31 @@ jobs:
   release:
     name: Публикация Release
     needs: build
-    if: github.event.inputs.push_release == 'true'
+    if: github.event.inputs.push_release == 'true' && github.repository == 'shiyi-work/MTProxyL' && github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     runs-on: ubuntu-latest
     permissions:
+      id-token: write
       contents: write
 
     steps:
-      - name: Скачать артефакты
-        uses: actions/download-artifact@v4
+      - name: Load only the artifact action from this workflow revision
+        if: ${{ github.repository == 'shiyi-work/MTProxyL' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
+          path: .artifact-tool
+          sparse-checkout: .github/actions/s3-artifact
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Скачать артефакты
+        if: ${{ github.repository == 'shiyi-work/MTProxyL' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
+        uses: ./.artifact-tool/.github/actions/s3-artifact
+        with:
+          operation: download
+          bucket: ${{ vars.S3_ARTIFACT_BUCKET }}
+          region: ${{ vars.S3_ARTIFACT_REGION }}
+          role-arn: ${{ vars.S3_ARTIFACT_ROLE_ARN }}
+          pattern: '*'
           path: artifacts
 
       - name: Показать файлы
